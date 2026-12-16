@@ -1,6 +1,6 @@
 [package]
 name = "signalhunter"
-version = "1.2.1"
+version = "1.3.0"
 edition = "2021"
 authors = ["Marcelo Gondim da Cunha <gondim@ispfocus.net.br>"]
 license = "GPL-3.0-only"
@@ -14,9 +14,9 @@ async-trait = "0.1"
 
 # Web Framework & HTTP Server
 axum = { version = "0.7", features = ["macros", "multipart"] }
-# Atualizado axum-server para 0.8 com rustls 0.23 nativo (elimina rustls-pemfile unmaintained)
-axum-server = { version = "0.8", features = ["tls-rustls"] }
-rustls = { version = "0.23", default-features = false, features = ["ring"] }
+# Atualizado axum-server para 0.8 com rustls 0.23 nativo (aws-lc-rs com suporte PQC ML-KEM)
+axum-server = { version = "0.8", features = ["tls-rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "prefer-post-quantum", "std", "tls12"] }
 
 # Serialization & Configuration
 serde = { version = "1.0", features = ["derive"] }
@@ -25,8 +25,8 @@ toml = "0.8"
 chrono = { version = "0.4", features = ["serde"] }
 flate2 = "1.0"
 
-# Database (MySQL / MariaDB via SQLx com rustls 100% estático em Rust, eliminando dependência de libssl externa)
-sqlx = { version = "0.8", default-features = false, features = ["mysql", "derive", "runtime-tokio-rustls"] }
+# Database (MySQL / MariaDB via SQLx com rustls aws-lc-rs 100% estático em Rust, eliminando dependência de libssl externa)
+sqlx = { version = "0.8", default-features = false, features = ["mysql", "derive", "runtime-tokio", "tls-rustls-aws-lc-rs"] }
 sqlx-mysql = { version = "0.8", features = ["chrono"] }
 
 # Security & Cryptography

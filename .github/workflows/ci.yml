@@ -34,7 +34,7 @@ jobs:
       - name: Install System Build Dependencies & musl-tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y musl-tools pkg-config libssl-dev
+          sudo apt-get install -y musl-tools pkg-config libssl-dev cmake
 
       - name: Cache Cargo Dependencies & Target
         uses: actions/cache@v4
@@ -78,7 +78,7 @@ jobs:
       - name: Install musl-tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y musl-tools
+          sudo apt-get install -y musl-tools cmake
 
       - name: Cache Cargo Build
         uses: actions/cache@v4

@@ -7,6 +7,7 @@ pub mod crypto;
 pub mod db;
 pub mod handlers;
 pub mod pdf;
+pub mod tls;
 
 use crate::handlers::{
     auth_handlers::{login_handler, logout_handler},
@@ -85,12 +86,16 @@ async fn serve_olt_image(
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    // Instala explicitamente o Ring como provedor criptográfico padrão do Rustls
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    // Instala explicitamente o aws-lc-rs com priorização PQC (ML-KEM) como provedor padrão do Rustls
+    let active_kx_groups = tls::install_pqc_crypto_provider();
 
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
     info!("Iniciando SignalHunter v{}...", env!("CARGO_PKG_VERSION"));
+    info!(
+        "Provedor TLS 1.3 Pós-Quântico (aws-lc-rs) ativo — kx_groups: {:?}",
+        active_kx_groups
+    );
 
     let config_path = std::env::var("CONFIG_FILE").unwrap_or_else(|_| {
         if std::path::Path::new("/etc/signalhunter/config.toml").exists() {

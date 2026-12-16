@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.0] — 2026-12-16
+
+### 🔐 Post-Quantum Cryptography & CNSA 2.0
+- **TLS 1.3 Post-Quantum Cryptography (NIST FIPS 203 — ML-KEM)**:
+  - Migrated `axum-server` (`tls-rustls-no-provider`), `rustls` (`0.23` with `aws-lc-rs` + `prefer-post-quantum`), and `sqlx` (`tls-rustls-aws-lc-rs`) from `ring` to `aws-lc-rs`.
+  - Added `src/tls.rs` (`build_pqc_crypto_provider()` and `install_pqc_crypto_provider()`) prioritizing hybrid post-quantum key exchange groups (`X25519MLKEM768` primary, `SECP256R1MLKEM768` fallback) ahead of classical curves (`X25519`, `SECP256R1`, `SECP384R1`), with startup logging of active `kx_groups`.
+- **CNSA 2.0 JWT Signing (`src/auth.rs`)**:
+  - Upgraded JWT token signing to `Algorithm::HS384`, while preserving backward-compatible validation (`[HS384, HS256]`) so active operator sessions survive upgrades without downtime.
+
+### 🔒 Security & Supply Chain Hardening
+- **Zero Vulnerabilities (`cargo audit`)**: Upgraded `serde_json` (`>= 1.0.157`, resolving **RUSTSEC-2026-0649**, **RUSTSEC-2026-0650**, **RUSTSEC-2026-0659**), `url` (`>= 2.5.9`, resolving **RUSTSEC-2026-0592**), and eliminated yanked `serde` / `pin-project-lite` crates.
+- **CI/CD**: Added `cmake` to GitHub Actions (`.github/workflows/ci.yml`) and Codeberg Woodpecker CI (`.woodpecker.yml`) for `aws-lc-sys` native/musl builds.
+
+### 🧪 Tests
+- Added unit tests for the PQC `CryptoProvider` (`src/tls.rs`) and `HS384`/`HS256` JWT validation (`src/auth.rs`).
+
+---
+
 ## [1.2.1] — 2026-11-16
 
 ### ⚡ UI/UX Enhancements & Real-Time PON Active ONU Telemetry

@@ -7,6 +7,24 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ---
 
+## [1.3.0] — 2026-12-16
+
+### 🔐 Criptografia Pós-Quântica & CNSA 2.0
+- **TLS 1.3 Pós-Quântico (NIST FIPS 203 — ML-KEM)**:
+  - Migração de `axum-server` (`tls-rustls-no-provider`), `rustls` (`0.23` com `aws-lc-rs` + `prefer-post-quantum`) e `sqlx` (`tls-rustls-aws-lc-rs`) de `ring` para `aws-lc-rs`.
+  - Novo módulo `src/tls.rs` (`build_pqc_crypto_provider()` e `install_pqc_crypto_provider()`) priorizando grupos híbridos pós-quânticos (`X25519MLKEM768` primário, `SECP256R1MLKEM768` fallback) antes das curvas clássicas (`X25519`, `SECP256R1`, `SECP384R1`), com registro de `kx_groups` ativos no boot.
+- **Assinatura JWT CNSA 2.0 (`src/auth.rs`)**:
+  - Emissão de tokens JWT atualizada para `Algorithm::HS384`, mantendo aceitação retrocompatível (`[HS384, HS256]`) para preservar sessões ativas durante atualizações.
+
+### 🔒 Segurança & Cadeia de Suprimentos
+- **Zero Vulnerabilidades (`cargo audit`)**: Atualização de `serde_json` (`>= 1.0.157`, resolvendo **RUSTSEC-2026-0649**, **RUSTSEC-2026-0650**, **RUSTSEC-2026-0659**), `url` (`>= 2.5.9`, resolvendo **RUSTSEC-2026-0592**) e eliminação das crates yanked `serde` / `pin-project-lite`.
+- **CI/CD**: Adicionado `cmake` no GitHub Actions (`.github/workflows/ci.yml`) e Codeberg Woodpecker CI (`.woodpecker.yml`) para compilação do `aws-lc-sys` (incluindo target `x86_64-unknown-linux-musl`).
+
+### 🧪 Testes
+- Adicionados testes unitários para validação de prioridade PQC (`src/tls.rs`) e emissão/transição JWT `HS384`/`HS256` (`src/auth.rs`).
+
+---
+
 ## [1.2.1] — 2026-11-16
 
 ### ⚡ Melhorias de Interface & Telemetria de ONUs Ativas na Porta PON
